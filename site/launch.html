@@ -112,7 +112,7 @@
   <p class="lede">A side project that grew &mdash; and a genuine request for
   feedback rather than a fanfare.</p>
 
-  <p>Back in May I messed around with Claude and built &ldquo;open
+  <p>Back in May I started experimenting with AI coding tools and built &ldquo;open
   community&rdquo; &mdash; the start of a community-based system serving GPs
   and pharmacy. I&rsquo;ve taken it a fair bit further in my evenings and
   weekends since.</p>
@@ -196,7 +196,9 @@
   clever&rdquo; but &ldquo;what does it take out of the cost base&rdquo;.</p>
 
   <p>And behind the scenes we have a couple of shy engineering geniuses who
-  have built it all out in Azure &mdash; ready to demo, and ready to deploy.
+  turned my prototype into something that&rsquo;s ready to demo and ready to
+  deploy. The AI writes the code; a person reviews every change before it
+  goes in.
   A lot of what follows is shaped by all of them.</p>
 
 
@@ -373,17 +375,15 @@
   but on a clinical system it&rsquo;s the bit you&rsquo;d want to audit, so
   it&rsquo;s here.</p>
 
-  <p>Under the hood it&rsquo;s deliberately boring: standard containers on your own
-  kit or your own cloud, with high availability on by default. Every release
-  runs the whole test suite and every build gate, is security-scanned before
-  it publishes, and your environment pulls the update when you choose to
-  merge it.</p>
+  <p>You can run it on your own kit or in your own cloud, and high
+  availability is on by default. Every release passes the whole test suite and
+  a security scan before it publishes. Your environment takes the update when
+  you choose to merge it, and not before.</p>
 
-  <p>It&rsquo;s <strong>designed for cloud portability</strong> &mdash;
-  standard containers, nothing tied to one cloud. I say &ldquo;designed
-  for&rdquo; on purpose. We haven&rsquo;t stood it up on AWS or Google yet, and
-  the three clouds behave differently on networking, identity,
-  databases and monitoring. I&rsquo;m not going to claim portability I
+  <p>It&rsquo;s <strong>designed for cloud portability</strong>: nothing in it
+  depends on one provider. I say &ldquo;designed for&rdquo; on purpose. So far
+  we&rsquo;ve only run it on one cloud, and clouds differ on networking,
+  identity, databases and monitoring. I&rsquo;m not going to claim portability I
   haven&rsquo;t tested.</p>
 
   <p>The same pipeline runs support. Every screen has a feedback icon; you
@@ -404,7 +404,7 @@
 
   <h2>What this would cost to build the traditional way</h2>
   <p>The codebase measures about <strong>670,000 lines of application
-  source</strong> (124,000 in the API, 548,000 in the web application) plus
+  source</strong> plus
   2,200 automated test functions. Pick your own figure for what a
   conventional team actually finishes per developer per day once design,
   review, testing and rework are counted &mdash; the commonly quoted range

@@ -238,7 +238,7 @@ td b{color:var(--ink)} td .chip{font-size:11px}
     <div class="role" style="border-top-color:var(--teal)">
       <h3>One governed config</h3>
       <div class="who">AI Integration Hub</div>
-      <p>The single, canonical AI configuration &mdash; <strong>Claude / Microsoft Copilot / OpenAI</strong>, one active provider. <strong>API keys are server-side environment only</strong> (never in the browser). The <strong>Ask commvita</strong> assistant and every AI feature call the same governed proxy.</p>
+      <p>The single, canonical AI configuration: an admin picks <strong>one active model provider</strong> from the supported list, or switches AI off. <strong>Keys never reach the browser.</strong> The <strong>Ask commvita</strong> assistant and every AI feature go through the same governed route.</p>
       <div class="where"><b>Where in commvita</b>
         <span class="chip">/ai-integration-hub</span> &middot; API <span class="chip">/ai/config</span> &middot; <span class="chip">/ai/assistant/chat</span>.</div>
     </div>
@@ -265,13 +265,13 @@ td b{color:var(--ink)} td .chip{font-size:11px}
     </div>
 
     <div class="body">
-      <div class="strip green"><span>&#10003;</span><span><b>Keys are server-side only</b> &mdash; supplied through the server environment, never entered in or returned to the browser.</span></div>
+      <div class="strip green"><span>&#10003;</span><span><b>Keys stay on the server</b> &mdash; nobody types one into this screen, and it never shows one.</span></div>
       <div class="tablewrap" style="margin-top:0;box-shadow:none"><table>
-        <thead><tr><th>Provider</th><th>Model / endpoint</th><th>Key</th><th>Active</th></tr></thead>
+        <thead><tr><th>Provider</th><th>Data residency</th><th>Key</th><th>Active</th></tr></thead>
         <tbody>
-          <tr><td><b>Claude (Anthropic)</b></td><td class="mono">claude-sonnet-4-6</td><td><span class="pill green dot">present</span></td><td><span class="pill navy dot">&#9679; active</span></td></tr>
-          <tr><td><b>Microsoft Copilot</b> (Azure OpenAI)</td><td class="mono">gpt-4o &middot; uksouth</td><td><span class="pill green dot">present</span></td><td>&mdash;</td></tr>
-          <tr><td><b>OpenAI</b></td><td class="mono">gpt-4o</td><td><span class="pill amber dot">not set</span></td><td>&mdash;</td></tr>
+          <tr><td><b>Provider A</b></td><td>UK</td><td><span class="pill green dot">present</span></td><td><span class="pill navy dot">&#9679; active</span></td></tr>
+          <tr><td><b>Provider B</b></td><td>UK</td><td><span class="pill green dot">present</span></td><td>&mdash;</td></tr>
+          <tr><td><b>Provider C</b></td><td>&mdash;</td><td><span class="pill amber dot">not set</span></td><td>&mdash;</td></tr>
         </tbody>
       </table></div>
       <div class="cap" style="padding:0;margin-top:6px">Governance: ATRS model card &middot; DCB0129 hazard log &middot; prompt-hash audit (no prompt text) &middot; GDPR Art.22 override log.</div>
@@ -282,7 +282,7 @@ td b{color:var(--ink)} td .chip{font-size:11px}
   <div class="steps">
     <div class="step g"><div class="s">1</div><div>
       <h4>Configure once, key never in the browser</h4>
-      <p>Admins pick the active provider; the key comes from a server-side env var (mirrors the SMTP pattern). Test-connection checks key presence only. The assistant and all features read this one config.</p>
+      <p>Admins pick the active provider. The key is held on the server and never appears on screen; the connection test only confirms one is there. The assistant and every feature read this one setting.</p>
       <div class="loc"><span class="chip">/ai-integration-hub</span><span class="chip">/ai/active-provider</span></div></div></div>
     <div class="step g"><div class="s">2</div><div>
       <h4>Suggest, never decide</h4>
@@ -369,7 +369,7 @@ td b{color:var(--ink)} td .chip{font-size:11px}
     <thead><tr><th>Capability</th><th>Route</th><th>Model / API</th><th>Status</th></tr></thead>
     <tbody>
       <tr><td><b>AI Integration Hub</b> (single config)</td><td><span class="chip">/ai-integration-hub</span></td><td>API <span class="chip">/ai/config</span> &middot; <span class="chip">/ai/active-provider</span></td><td>&#9679; Live</td></tr>
-      <tr><td><b>Ask commvita</b> assistant (chat proxy)</td><td>global overlay</td><td>API <span class="chip">/ai/assistant/chat</span> &middot; keyword fallback</td><td>&#9679; Live</td></tr>
+      <tr><td><b>Ask commvita</b> assistant (chat)</td><td>global overlay</td><td>API <span class="chip">/ai/assistant/chat</span> &middot; keyword fallback</td><td>&#9679; Live</td></tr>
       <tr><td><b>AI Transformation Advisor</b></td><td><span class="chip">/ai-transformation-advisor</span></td><td>API <span class="chip">/transformation/cases</span> &middot; trust envelope</td><td>&#9679; Live</td></tr>
       <tr><td><b>Ambient Clinical AI</b> (voice &rarr; SOAP)</td><td><span class="chip">/ambient-clinical-ai</span></td><td>SNOMED auto-code &middot; hazard log</td><td>&#9737; Demonstrated</td></tr>
       <tr><td><b>VoiceScribe &middot; AI Consult Assist</b></td><td><span class="chip">/voice-scribe</span> &middot; <span class="chip">/ai-consult-assist</span></td><td>Web Speech &middot; suggestion panel</td><td>&#9737; Demonstrated</td></tr>
