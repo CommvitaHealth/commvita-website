@@ -267,7 +267,7 @@ td b{color:var(--ink)} td .chip{font-size:11px}
       <thead><tr><th>Capability</th><th>Route</th><th>What it holds</th><th>Status</th></tr></thead>
       <tbody>
         <tr><td><b>Community bed occupancy</b></td><td><span class="chip">/bed-management</span></td><td>Occupancy by unit, free and closed beds, bed flow events</td><td>&#9679; Live</td></tr>
-        <tr><td><b>Delayed transfers, each with its reason</b></td><td><span class="chip">/bed-management</span></td><td>The reason, not just the count</td><td>&#9679; Live</td></tr>
+        <tr><td><b>Delayed transfers, each with its reason</b></td><td><span class="chip">/bed-management</span></td><td>The reason behind each delay</td><td>&#9679; Live</td></tr>
         <tr><td><b>Predicted discharges</b></td><td><span class="chip">/bed-management</span></td><td>Next 24, 48 and 72 hours</td><td>&#9679; Live</td></tr>
         <tr><td><b>Acute ward floor-map</b> &mdash; every bed by state, acuity and no-criteria-to-reside</td><td><span class="chip">/hospital-twin</span></td><td>~128 beds, NCTR, outliers</td><td>&#9737; Demonstrated</td></tr>
         <tr><td><b>Predicted free beds</b></td><td><span class="chip">/bed-board</span> &middot; <span class="chip">/los-prediction</span></td><td>Length-of-stay model, discharge probability</td><td>&#9737; Demonstrated</td></tr>
@@ -323,14 +323,26 @@ td b{color:var(--ink)} td .chip{font-size:11px}
     </table>
   </div>
 
-  <h2><span class="num">7</span> What commvita can&rsquo;t do: count it</h2>
-  <p class="lead">This is the gap, and it&rsquo;s the reason this page exists rather than a claim that commvita solves corridor care.</p>
-  <p>There is no concept of a corridor anywhere in the platform. No non-designated clinical space, no escalation space, no space type that means &ldquo;this is not a bed&rdquo;. Every bed in the bed board and every bed in the ward floor-map is a designated bed in a designated place. So a patient held on a trolley in a corridor is, as far as the model is concerned, either in a bed somewhere or nowhere at all.</p>
-  <p>Which means commvita can tell you, today, <b>why</b> your corridor is full &mdash; the constraint, the delayed transfers, the reasons, the predicted discharges. It cannot tell you <b>how many</b> people were cared for in one, or for how long, or how often. NHS England has published a definition of corridor care and expects providers to measure against it. We don&rsquo;t hold the data item that measurement needs.</p>
-  <div class="callout"><b>What it would take.</b> A space type on the bed model that marks a location as not a designated care space, and a clock that starts when a patient occupies one. That is a small build on a model that already tracks bed state, occupancy and flow events. It is not built, it isn&rsquo;t on a published roadmap, and until it is, any claim that commvita eliminates corridor care would be a claim we couldn&rsquo;t evidence.</div>
+  <h2><span class="num">7</span> Measuring it: a scoped piece of work</h2>
+  <p class="lead">Measuring corridor care is a small addition to a model that already tracks bed state, occupancy and flow events. We haven&rsquo;t built it yet. This section sets out what it would take, because a buyer is entitled to know the size of the gap as well as the fact of it.</p>
+  <p>The position today is straightforward. commvita can tell you <b>why</b> your corridor is full: the binding constraint, the delayed transfers, the reason against each one, and the discharges predicted over the next three days. It can&rsquo;t tell you <b>how many</b> people were cared for in a corridor, or for how long. The location model has no space type meaning &ldquo;this isn&rsquo;t a designated care space&rdquo;, so a patient on a trolley in a corridor is, to the model, either in a bed or nowhere.</p>
+  <div class="tablewrap livewrap">
+    <table>
+      <colgroup><col style="width:28%"><col style="width:40%"><col style="width:32%"></colgroup>
+      <thead><tr><th>What would need building</th><th>What it does</th><th>What it builds on</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. A space type on the location model</b></td><td>Marks a location as a non-designated care space, so the model can hold a place that isn&rsquo;t a bed</td><td>The bed model already carries bed state, occupancy and flow events</td></tr>
+        <tr><td><b>2. An occupancy clock</b></td><td>Starts when a patient occupies one of those spaces and stops when they reach a designated bed</td><td>Bed flow events already timestamp movement between locations</td></tr>
+        <tr><td><b>3. The threshold as a configured value</b></td><td>Holds the national definition&rsquo;s qualifying time as a sourced, effective-dated setting instead of a number in the code</td><td>The jurisdiction profile already holds dated, sourced values with a named owner</td></tr>
+        <tr><td><b>4. The count as a return</b></td><td>Feeds the figure into operational reporting alongside the existing pressure returns</td><td>The daily OPEL return is already auto-populated from Flow</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><b>Assumptions.</b> We&rsquo;ve scoped this ourselves and haven&rsquo;t validated it, costed it or put it on a published roadmap. It assumes the qualifying time and the reporting requirement get confirmed against the current NHS England definition before anything is built, and that your locations can be identified in whatever system holds them today.</p>
+  <div class="callout"><b>Why this is worth doing.</b> Corridor hours counted in the same model that found the constraint lets you show cause and effect: the delayed transfers you cleared last month against the corridor time that followed. A corridor count kept in a separate return tells you how bad it was. A corridor count held next to the constraint tells you whether the thing you did about it worked.</div>
 
   <h2><span class="num">8</span> What this costs, which is the unusual part</h2>
-  <p class="lead">Most of the machinery above is in the Flow Edition, at &pound;1 per instance. That is not true of every commvita capability and it&rsquo;s worth stating plainly here.</p>
+  <p class="lead">Most of the machinery above is in the Flow Edition, at &pound;1 per instance. That isn&rsquo;t true of every commvita capability and it&rsquo;s worth stating plainly here.</p>
   <div class="tablewrap livewrap">
     <table>
       <colgroup><col style="width:26%"><col style="width:58%"><col style="width:16%"></colgroup>
@@ -347,7 +359,7 @@ td b{color:var(--ink)} td .chip{font-size:11px}
   <h2><span class="num">9</span> What it isn&rsquo;t</h2>
   <div class="callout">
     <ul>
-      <li><b>No corridor care measure.</b> Covered above, and it&rsquo;s the first thing to fix if this is the problem you&rsquo;re buying for.</li>
+      <li><b>No corridor care measure today.</b> Scoped in section 7. We haven&rsquo;t built it, costed it or put it on a roadmap. If that&rsquo;s the problem you&rsquo;re buying for, it&rsquo;s the first thing to agree.</li>
       <li><b>The acute bed board is demonstrated, not live.</b> Community bed state is live. If your corridor is in an acute emergency department, the thing you most need to see is the surface running on seeded data.</li>
       <li><b>Closed-loop actions are demonstrated.</b> You can find the constraint live and act on it by hand. Acting from the screen is the part you&rsquo;d be waiting for.</li>
       <li><b>It isn&rsquo;t a computer-aided dispatch system</b> and it doesn&rsquo;t do 999 call triage or resource allocation modelling.</li>
@@ -356,9 +368,10 @@ td b{color:var(--ink)} td .chip{font-size:11px}
     </ul>
   </div>
 
-  <h2><span class="num">10</span> The honest summary</h2>
-  <p>commvita is a strong diagnostic and a partial intervention. It will tell you, from a live model fed by real operational data, which single constraint is filling your corridor and which named patients are stuck behind it. Much of that sits in the &pound;1 edition. What it will not do is count corridor care for you, act on the constraint without a person doing it, or conjure the bed at the end of the pathway.</p>
-  <p>If somebody tells you a platform eliminates corridor care, ask them which of those three they think they&rsquo;ve solved.</p>
+  <h2><span class="num">10</span> Where this leaves you</h2>
+  <p class="lead">commvita is a working diagnostic and a partial intervention. It will tell you, from a live model fed by real operational data, which single constraint is filling your corridor and which named patients sit behind it. Most of that is in the &pound;1 Flow Edition.</p>
+  <p>Three things it won&rsquo;t do: count corridor care for you, act on the constraint without a person deciding to, or create the bed at the end of the pathway.</p>
+  <p><b>Next steps, if this is your problem.</b> Tell us where your corridor is, because the acute bed board is a demonstrated surface while community bed state is live, and that ordering decides how much work this is for you. Confirm the current national definition and reporting requirement, which we haven&rsquo;t been able to verify ourselves. Then we can scope items 1 to 4 above against your locations and come back with a costed estimate.</p>
 
   <div class="foot"><span>&copy; 2026 Commvita Digital Health Solutions Ltd. All rights reserved.</span><span>NHS OPEL Framework 2024&ndash;2026</span><span>Little&rsquo;s Law &middot; Theory of Constraints</span><span>NHSE Best Practice Discharge Framework 2023</span><span>SAFER &middot; D2A</span><span>FHIR R4 Encounter &middot; HL7 ADT</span><span>Non-SaMD</span></div>
 </div>

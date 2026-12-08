@@ -12,26 +12,28 @@ link: https://commvita.com/explainers/commvita-explainer-corridor-care.html  # v
 card: ../cards/2026-12-08-corridor-care.png
 card_kicker: Corridor care
 card_headline: Corridor care is an exit problem
-card_sub: What we can tell you, and the one thing we can’t count
+card_sub: What it tells you today, and the four things that would let it count
 ---
 
-Corridor care isn&rsquo;t an emergency department problem. Almost none of the causes are inside the department.
+Corridor care isn&rsquo;t an emergency department problem. Almost none of the causes sit inside the department.
 
 Somebody is on a trolley in a corridor because there&rsquo;s no cubicle. There&rsquo;s no cubicle because the assessment unit is holding people who need a ward bed. There&rsquo;s no ward bed because somebody medically fit to go home is still in one, waiting on a care package, a transport booking, or a decision nobody owns.
 
 The corridor is the last place the pressure shows and the first place everyone looks.
 
-The screenshot is community bed state. Occupancy by unit, what&rsquo;s predicted to free up over the next 24, 48 and 72 hours, and every delayed transfer with its reason against it. The reason is the useful part. &ldquo;Three delays&rdquo; is a number. &ldquo;Two waiting on a care package and one waiting on transport&rdquo; is a job list with two different owners.
+The screenshot is community bed state. Occupancy by unit, what&rsquo;s predicted to free up over the next 24, 48 and 72 hours, and every delayed transfer with the reason against it. The reason is the useful part. &ldquo;Three delays&rdquo; is a number. &ldquo;Two waiting on a care package and one waiting on transport&rdquo; is a job list with two owners.
 
-Behind it, the flow canvas draws the whole system as one line and works out the single constraint holding everyone up, from a live model fed by real operational data instead of from an argument in a meeting.
+Behind it, the flow canvas draws the whole system as one line and works out the single constraint holding everyone up, from a live model fed by real operational data.
 
-Now the part I&rsquo;d rather you heard from me.
+Most of that sits in the &pound;1 Flow Edition, which is the part people don&rsquo;t expect.
 
-commvita has no concept of a corridor. No escalation space, no non-designated clinical space, no space type that means &ldquo;this is not a bed&rdquo;. Every bed in the model is a designated bed in a designated place.
+Now the bit worth being straight about. commvita can tell you why your corridor is full. It can&rsquo;t yet tell you how many people were cared for in one, or for how long, which is what the national measure asks for. The model holds no space type meaning &ldquo;this isn&rsquo;t a designated care space&rdquo;.
 
-So we can tell you why your corridor is full. We can&rsquo;t tell you how many people were cared for in one, or for how long, which is what the national measure asks for. That needs a space type and a clock, on a model that already tracks bed state and flow events. It isn&rsquo;t built.
+Closing that comes down to four things: a space type on the location model, a clock that starts when somebody occupies one, the qualifying time held as a dated configuration value, and the count fed into the returns that already populate from Flow. All four sit on a model that already tracks bed state, occupancy and every movement between locations.
 
-Six pages, including what it would take.
+It&rsquo;s worth building in the model rather than in a separate return. Corridor hours counted beside the constraint that caused them show whether clearing last month&rsquo;s delayed transfers moved the number. A standalone count tells you how bad it was. This tells you whether what you did worked.
+
+Six pages, including the scope and the assumptions behind it.
 
 https://commvita.com/explainers/commvita-explainer-corridor-care.html
 
