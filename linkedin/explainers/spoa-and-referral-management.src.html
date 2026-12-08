@@ -1,0 +1,360 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>commvita &mdash; Running a single point of access</title>
+<meta name="description" content="What a SPOA and a referral management system have to do, which parts of commvita already do them, and which parts aren't there yet.">
+<style>
+/*__FONTS__*/
+:root{
+  --ink:#141C2E; --body:#42506B; --muted:#5D6B85; --hair:#D9DFE8; --hair2:#EDF0F5;
+  --page:#fff; --card:#fff; --paper:#F7F8FA; --accent:#0A7A6E;
+  --teal:#0A7A6E; --teal-bg:#E6F7F4; --teal-bd:#A8E2D9;
+  --amber:#8A5A00; --amber-bg:#FFF6E6; --amber-bd:#F0D199;
+  --coral:#9A2016; --coral-bg:#FDECEA; --coral-bd:#F5BFB8;
+  --violet:#4B3BAF;
+  --sans:"Archivo","Familjen Grotesk",system-ui,-apple-system,sans-serif;
+  --display:"Familjen Grotesk","Archivo",system-ui,sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#0C1626;--card:#111F35;--paper:#16273F;--ink:#EAF1FB;--body:#C2D0E6;--muted:#8CA1C2;
+  --hair:rgba(255,255,255,.14);--hair2:rgba(255,255,255,.07);--accent:#5FE6D6;
+  --teal:#8FF0DF;--teal-bg:#0E3A34;--teal-bd:#1C6B60;
+  --amber:#FFD27D;--amber-bg:#3A2C10;--amber-bd:#6E5520;
+  --coral:#FFB3A8;--coral-bg:#3E1A16;--coral-bd:#7A322A;--violet:#B9ADFF}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--body);font-family:var(--sans);
+  font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:46rem;margin:0 auto;padding:0 18px 52px}
+header{padding:36px 0 18px;border-bottom:2px solid var(--ink);margin-bottom:22px}
+.lock{display:flex;align-items:center;gap:11px;margin-bottom:20px}
+.wm{font-family:var(--display);font-weight:800;font-size:1.2rem;color:var(--ink);letter-spacing:-.02em}
+.wm sup{font-size:.46em;vertical-align:super}
+.kick{margin-left:auto;font-size:.7rem;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:800;color:var(--ink);margin:0 0 .3em;
+  font-size:clamp(1.7rem,1.2rem+2vw,2.35rem);line-height:1.09;letter-spacing:-.022em}
+.dek{font-size:1.06rem;margin:0;max-width:56ch;color:var(--body)}
+h2{font-family:var(--display);font-weight:800;color:var(--ink);
+  font-size:clamp(1.1rem,1rem+.5vw,1.3rem);line-height:1.22;margin:1.6em 0 .4em;
+  letter-spacing:-.014em}
+h3.sub{font-family:var(--display);font-weight:800;color:var(--ink);font-size:1rem;
+  margin:1.3em 0 .35em}
+p{margin:0 0 .95em}
+b,strong{color:var(--ink);font-weight:700}
+ul{margin:0 0 .95em;padding-left:1.15em}
+li{margin-bottom:.38em}
+code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.86em;
+  background:var(--hair2);border:1px solid var(--hair);border-radius:4px;padding:0 4px;
+  color:var(--ink);white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:1em 0;font-size:.88rem}
+th{text-align:left;font-family:var(--display);font-weight:800;color:var(--ink);
+  font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;
+  border-bottom:1.5px solid var(--ink);padding:0 8px 6px 0;vertical-align:bottom}
+td{padding:7px 8px 7px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+td:last-child,th:last-child{padding-right:0}
+.st{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.04em;
+  border-radius:5px;padding:1px 6px;white-space:nowrap;border:1px solid}
+.st.l{background:var(--teal-bg);color:var(--teal);border-color:var(--teal-bd)}
+.st.d{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-bd)}
+.st.n{background:var(--coral-bg);color:var(--coral);border-color:var(--coral-bd)}
+.box{border:1px solid var(--hair);border-radius:12px;padding:14px 17px;margin:1.2em 0;
+  background:var(--paper)}
+.box h3{font-family:var(--display);font-size:.99rem;font-weight:800;margin:0 0 .35em;color:var(--ink)}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.good{background:var(--teal-bg);border-color:var(--teal-bd)}
+.box.good h3{color:var(--teal)}
+.box.warn{background:var(--coral-bg);border-color:var(--coral-bd)}
+.box.warn h3{color:var(--coral)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:1em 0}
+.steps li{position:relative;padding-left:2.1em;margin-bottom:.7em}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:.08em;
+  width:1.5em;height:1.5em;border-radius:50%;background:var(--ink);color:var(--page);
+  font-family:var(--display);font-weight:800;font-size:.76rem;
+  display:flex;align-items:center;justify-content:center}
+.steps b{display:block}
+footer{margin-top:26px;padding-top:15px;border-top:1px solid var(--hair);
+  font-size:.79rem;color:var(--muted)}
+footer p{margin:0 0 .45em}
+@media screen and (max-width:640px){
+  table,thead,tbody,tr,th,td{display:block;width:100%}
+  thead{position:absolute;left:-9999px;top:-9999px}
+  tr{border-bottom:1px solid var(--hair);padding:9px 0}
+  tr:last-child{border-bottom:0}
+  td{border:0;padding:2px 0}
+  td[data-l]::before{content:attr(data-l);display:block;font-family:var(--display);
+    font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--muted);margin-top:4px}
+  code{white-space:normal;overflow-wrap:anywhere}
+}
+@page{size:A4;margin:14mm}
+@media print{
+  body{background:#fff;font-size:10.9pt;line-height:1.53}
+  .wrap{max-width:none;padding:0}
+  header{padding:0 0 11px;margin-bottom:15px}
+  .lock{margin-bottom:11px}
+  h1{font-size:23pt} .dek{font-size:11.6pt}
+  h2{font-size:13.3pt;margin:1.25em 0 .35em;break-after:avoid}
+  h3.sub{font-size:11.2pt;margin:1.1em 0 .3em;break-after:avoid}
+  p{margin:0 0 .72em} ul{margin:0 0 .72em} li{margin-bottom:.24em}
+  .box{margin:.8em 0;padding:9px 12px;break-inside:avoid}
+  table{font-size:9.1pt;margin:.8em 0} td{padding:5px 7px 5px 0} th{padding:0 7px 5px 0}
+  .steps li{margin-bottom:.45em}
+  footer{margin-top:14px;padding-top:9px;font-size:7.8pt}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<div class="wrap">
+<header>
+  <div class="lock">
+    <svg viewBox="0 0 100 100" width="38" height="38" aria-hidden="true">
+      <line x1="52" y1="49" x2="20" y2="30" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <line x1="52" y1="49" x2="78" y2="18" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <line x1="52" y1="49" x2="26" y2="80" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <line x1="52" y1="49" x2="84" y2="62" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="20" cy="30" r="8.5" fill="#00B8A6"/><circle cx="78" cy="18" r="7" fill="#7B61FF"/>
+      <circle cx="26" cy="80" r="6" fill="#FFB020"/><circle cx="84" cy="62" r="9.5" fill="#FF5B47"/>
+      <circle cx="52" cy="49" r="15" fill="currentColor"/><circle cx="52" cy="49" r="6" fill="var(--page)"/>
+    </svg>
+    <span class="wm">commvita<sup>&trade;</sup></span>
+    <span class="kick">Explainer</span>
+  </div>
+  <h1>Running a single point of access on commvita</h1>
+  <p class="dek">What a SPOA and a referral management system have to do, which parts of
+    commvita already do them, and the two things that aren&rsquo;t there.</p>
+</header>
+
+<div class="box">
+  <h3>What we&rsquo;re answering, and how we&rsquo;re reading it</h3>
+  <p>A <b>single point of access</b> is one front door for a group of services. Referrals arrive
+    from GPs, from social care, from schools and the police, and from people referring
+    themselves. One team validates them, works out how urgent each one is, sends it to the right
+    service, and tells the referrer what happened.</p>
+  <p>We&rsquo;ve read <b>RMS</b> as <b>referral management system</b> &mdash; the engine behind
+    that front door, which holds the referral, the clock and the decision trail. If you meant
+    something else by it, say so and we&rsquo;ll redo this against the right definition.</p>
+</div>
+
+<h2>The short version</h2>
+
+<p>commvita doesn&rsquo;t use the phrase &ldquo;single point of access&rdquo; anywhere, and
+there&rsquo;s no module called SPOA. What there is, is most of the machinery a SPOA runs on,
+built for other reasons and sitting under different names.</p>
+
+<p>Three things are worth knowing before the detail. The referral engine is real and a good deal
+of it is API-backed today. It&rsquo;s spread across all three editions, so a working SPOA
+isn&rsquo;t a &pound;1 Flow deployment. And the England-specific plumbing a referral hub needs
+most &mdash; a live e-Referral Service connection &mdash; is an adapter with no endpoint
+attached.</p>
+
+<h2>The nine jobs a single point of access has to do</h2>
+
+<table>
+  <thead><tr><th style="width:30%">The job</th><th style="width:44%">Where it lands in commvita</th><th style="width:26%">Status</th></tr></thead>
+  <tbody>
+    <tr><td data-l="Job">Take a referral from anywhere</td><td data-l="Where">Referrals <code>/referrals</code>, Digital Front Door <code>/digital-front-door</code>, online consultation <code>/online-consult</code></td><td data-l="Status"><span class="st l">Live</span> for online consultation; <span class="st n">no status</span> published for the other two</td></tr>
+    <tr><td data-l="Job">Take one by phone</td><td data-l="Where">Integrated Telephony Hub <code>/telephony</code>, NHS 111 Integration <code>/nhs-111</code></td><td data-l="Status"><span class="st n">No status published</span></td></tr>
+    <tr><td data-l="Job">Validate it and reject with a reason</td><td data-l="Where">Protocol gating on the referral APIs &mdash; an order is refused unless the protocol is met or a reason is recorded</td><td data-l="Status"><span class="st l">Live</span></td></tr>
+    <tr><td data-l="Job">Triage and prioritise by risk</td><td data-l="Where">Triage Queue <code>/triage</code>, Smart Triage <code>/smart-triage</code>, Total Triage <code>/total-triage</code>; RTT breach-risk scoring</td><td><span class="st l">Live</span> for breach-risk scoring; <span class="st n">no status</span> for the three triage modules</td></tr>
+    <tr><td data-l="Job">Route it to the right team</td><td data-l="Where">INT Hub <code>/int</code> shared caseload; transport allocation <code>/patient-transport</code></td><td data-l="Status"><span class="st l">Live</span></td></tr>
+    <tr><td data-l="Job">Book it, or hold it on a list</td><td data-l="Where">Unified Waiting List <code>/unified-waiting-list</code>, Waiting List <code>/waiting-list</code>, Appointments <code>/appointments</code></td><td data-l="Status"><span class="st n">No status published</span></td></tr>
+    <tr><td data-l="Job">Hold the clock</td><td data-l="Where">Referral Hub <code>/referral-hub</code> queue counters and at-risk counts, over the referral store</td><td data-l="Status"><span class="st l">Live</span>; the 18-week clock table itself is <span class="st d">Demonstrated</span></td></tr>
+    <tr><td data-l="Job">Close the loop with the referrer</td><td data-l="Where">Advice &amp; Guidance <code>/advice-guidance</code> &mdash; request, respond, escalate</td><td data-l="Status"><span class="st l">Live</span></td></tr>
+    <tr><td data-l="Job">Leave a trail</td><td data-l="Where">Append-only, hash-chained audit, re-verified when read</td><td data-l="Status"><span class="st l">Live</span></td></tr>
+  </tbody>
+</table>
+
+<p><b>Live</b> means API-backed logic wired end to end today. <b>Demonstrated</b> means a real
+surface over seeded data, with a banner saying so. <b>No status published</b> means the module is
+listed in the edition matrix but we haven&rsquo;t published a live-or-demonstrated claim for it,
+so neither of us should assume one.</p>
+
+<h2>What&rsquo;s running today</h2>
+
+<p>The parts with an API behind them, which is the only list that matters in a procurement:</p>
+
+<h3 class="sub">The referral engine</h3>
+<ul>
+  <li><b>Referral hub queue counters and the at-risk count</b>, served by <code>GET /orchestration/stats</code> over the referral store. Real counts over real referral records.</li>
+  <li><b>Breach-risk scoring, worst first</b> &mdash; <code>POST /ers/referrals/rtt-breach-risk</code>. The queue sorts by who is closest to breaching, not by who arrived first.</li>
+  <li><b>The referral optimiser</b> &mdash; <code>GET /ers/pathways</code> and <code>/ers/referrals</code> across pathways, referrals and waiting times.</li>
+  <li><b>Pre-consultation work-up, protocol-gated</b> &mdash; <code>POST /ers/referrals/{id}/order-diagnostics</code>, refused unless the protocol is met or a reason is recorded. A SPOA that can order the right tests before the first appointment saves a whole visit.</li>
+  <li><b>Advice and guidance</b> &mdash; <code>/ers/advice-guidance</code>, request, respond and escalate. This is how a SPOA avoids a referral: the GP asks, a specialist answers, nothing joins the queue.</li>
+</ul>
+
+<h3 class="sub">The team the referral goes to</h3>
+<ul>
+  <li><b>INT Hub</b> <code>/int</code> &mdash; a multi-disciplinary team (GP, community nurse, social worker, mental health, pharmacist, paramedic) holding one shared caseload for a 30&ndash;50k population, with a risk tier and a complexity score on every person. Nobody works a private list.</li>
+  <li><b>Neighbourhood Health Record</b> <code>/nhr</code> &mdash; a cross-organisation record where every timeline entry carries an action menu, so the team can raise a task, a referral or an escalation from the record itself.</li>
+  <li><b>Whole Person Record</b> &mdash; the twelve-tab cross-setting view at <code>/patients/:id/whole-person</code>.</li>
+  <li><b>Allocation with a fail-safe</b> &mdash; a transport request alerts every member of the configured team and sits in each of their actions until somebody takes it. Where no team is configured, the response says the request reached nobody. It doesn&rsquo;t quietly go to a default queue, which is how referrals get lost in every SPOA that has ever lost one.</li>
+</ul>
+
+<h3 class="sub">The front door itself</h3>
+<ul>
+  <li><b>Online consultation</b> <code>/online-consult</code> &mdash; a patient&rsquo;s own description of the problem lands in a triage queue with an urgency and a named owner. That is a working self-referral front door, and it&rsquo;s live.</li>
+</ul>
+
+<h2>How a referral would move through it</h2>
+
+<ol class="steps">
+  <li><b>It arrives.</b> By phone through the telephony hub, by online consultation, from a GP system, or from the digital front door. Only the online-consultation route has a published live status.</li>
+  <li><b>It gets checked.</b> The APIs refuse an action that doesn&rsquo;t meet its protocol unless somebody records a reason. The refusal and the reason both land in the audit log.</li>
+  <li><b>It gets a priority.</b> Breach-risk scoring sorts the queue worst-first against the clock. Clinical triage sits in the triage modules, which have no published status yet.</li>
+  <li><b>It gets an owner.</b> Allocation to a named person on a named team, or an honest answer that nobody is configured to receive it.</li>
+  <li><b>It joins a caseload, not a list.</b> The INT shared caseload carries a risk tier and a complexity score, so the queue can be worked by need instead of by date order.</li>
+  <li><b>Work gets done against it.</b> Pre-consultation diagnostics can be batch-ordered before the first appointment, inside the protocol.</li>
+  <li><b>Or it never becomes a referral.</b> Advice and guidance lets the referrer ask and get an answer, which keeps the case out of the queue entirely.</li>
+  <li><b>The trail is kept.</b> Every step is in an append-only, hash-chained log that&rsquo;s re-verified whenever it&rsquo;s read, so an inappropriate look at a record is findable afterwards and provable once found.</li>
+</ol>
+
+<h2>The multi-agency part, which is where SPOAs usually fail</h2>
+
+<p>A single point of access that only sees health data isn&rsquo;t one. The referral from the
+school, the social worker&rsquo;s note and the safeguarding concern have to sit in the same place
+as the clinical record, under an access rule that stands up afterwards.</p>
+
+<ul>
+  <li><b>Two separate access decisions.</b> A role decides what you can do. An organisation scope decides whose records you can reach. Both are enforced on the server, so somebody outside the scope gets a refusal with a reason instead of a hidden menu.</li>
+  <li><b>Shared Care Opt-Out Registry</b> <code>/shcr-opt-out</code> &mdash; opt-outs held on FHIR Consent with a governed emergency override, so the override leaves a trace of its own.</li>
+  <li><b>Federated Governance</b> <code>/federated-governance</code> &mdash; cross-organisation data sharing agreements and a steward registry, which is the paperwork a multi-agency front door lives or dies on.</li>
+  <li><b>Safeguarding Hub</b> <code>/safeguarding</code>, alongside Care Act section 42 enquiries, DoLS and the carer register held against the same person under the same access rule.</li>
+</ul>
+
+<h2>Where the queue actually comes from</h2>
+
+<p>Here&rsquo;s the thing a front door can&rsquo;t fix on its own. Triaging harder doesn&rsquo;t
+create capacity. If a service takes ninety referrals a month and can see sixty people, a SPOA
+makes the queue fairer and better ordered, and the queue still grows by thirty a month. Plenty of
+single points of access have been built to solve a capacity problem and have ended up measuring
+one instead.</p>
+
+<p>commvita treats that as the same question as the referral queue, because it&rsquo;s the same
+data read a different way.</p>
+
+<table>
+  <thead><tr><th style="width:38%">What it shows</th><th style="width:34%">Where</th><th style="width:28%">Status</th></tr></thead>
+  <tbody>
+    <tr><td data-l="What it shows">The whole system as one line, front door through to going home</td><td data-l="Where">Health Flow Canvas <code>/flow</code>, <code>GET /flow/canvas-model</code></td><td data-l="Status"><span class="st l">Live</span></td></tr>
+    <tr><td data-l="What it shows">Little&rsquo;s Law and the binding constraint &mdash; the one place holding everyone up, worked out from the model</td><td data-l="Where"><code>/flow</code> over ward, delay and pressure state</td><td data-l="Status"><span class="st l">Live</span></td></tr>
+    <tr><td data-l="What it shows">Demand against capacity as tanks that fill, drain and spill, with a six-week forecast</td><td data-l="Where">Demand vs Capacity Reservoir <code>/reservoir-board</code></td><td data-l="Status"><span class="st d">Demonstrated</span></td></tr>
+    <tr><td data-l="What it shows">Service-line scopes and the elective backlog</td><td data-l="Where"><code>/flow</code>, re-parameterised per service line</td><td data-l="Status"><span class="st d">Demonstrated</span></td></tr>
+  </tbody>
+</table>
+
+<p>So the constraint-finding is real and running; the six-week demand forecast is a surface over
+seeded data. For a SPOA business case that ordering matters, because the forecast is the number
+a finance director will ask to see.</p>
+
+<h2>A mental health or community front door</h2>
+
+<p>Most single points of access we&rsquo;re asked about are one of these two. Both are better
+covered than a general one, because the services behind the door are already modelled.</p>
+
+<table>
+  <thead><tr><th style="width:34%">Service behind the door</th><th style="width:44%">What&rsquo;s modelled</th><th style="width:22%">Status</th></tr></thead>
+  <tbody>
+    <tr><td data-l="Service">CAMHS <code>/camhs</code></td><td data-l="Modelled">Tiers 1&ndash;4, CGAS, HoNOS-CA, SDQ, the 18-week standard</td><td data-l="Status"><span class="st l">Live</span></td></tr>
+    <tr><td data-l="Service">Eating disorders <code>/eating-disorders</code></td><td data-l="Modelled">MARSIPAN and MEED, BMI, EDE-Q, CIA, ECG and electrolytes</td><td data-l="Status"><span class="st l">Live</span></td></tr>
+    <tr><td data-l="Service">Dual diagnosis <code>/dual-diagnosis</code></td><td data-l="Modelled">DAST-10, AUDIT-C, opioid substitution therapy, NDTMS</td><td data-l="Status"><span class="st l">Live</span></td></tr>
+    <tr><td data-l="Service">Forensic mental health <code>/forensic-mh</code></td><td data-l="Modelled">MAPPA levels, court liaison, prison in-reach, court reports</td><td data-l="Status"><span class="st l">Live</span></td></tr>
+    <tr><td data-l="Service">Perinatal mental health <code>/perinatal-mh</code></td><td data-l="Modelled">EPDS with the date, Whooley, mother and baby unit</td><td data-l="Status"><span class="st d">Demonstrated</span></td></tr>
+    <tr><td data-l="Service">Community nursing <code>/community-nursing</code></td><td data-l="Modelled">Mobile field visits, NEWS2 with a RAG band, offline working, lone-worker check-in</td><td data-l="Status"><span class="st d">Demonstrated</span></td></tr>
+  </tbody>
+</table>
+
+<p>That matters for triage. A referral into a service whose assessment instruments are already in
+the record can be scored on arrival against the thing the service measures, instead of being
+scored on a generic urgency scale and re-assessed properly a fortnight later.</p>
+
+<p>The social care side sits in the same place: the Mental Health Act record, the Care Act needs
+assessment, DoLS authorisations, open safeguarding enquiries and the carer register, all held
+against the same person under the same access rule. A SPOA that takes a referral about someone
+subject to a DoLS authorisation, with an open section 42 enquiry and a daughter who is also a
+patient, needs those four facts in one place before the first phone call, not after it.</p>
+
+<h2>What you&rsquo;d have to buy</h2>
+
+<p>This is the part most capability answers leave out. The pieces aren&rsquo;t in one edition.</p>
+
+<table>
+  <thead><tr><th style="width:26%">Edition</th><th style="width:56%">What it brings to a SPOA</th><th style="width:18%">Enough on its own?</th></tr></thead>
+  <tbody>
+    <tr><td data-l="Edition"><b>Flow</b><br><span style="color:var(--muted)">&pound;1 per instance</span></td><td data-l="What it brings">Telephony hub, NHS 111 integration, BaRS, waiting lists, the referral network graph. The front door and the queue.</td><td data-l="Enough alone?">No</td></tr>
+    <tr><td data-l="Edition"><b>Governance &amp; Assurance</b></td><td data-l="What it brings">The opt-out registry and federated governance. The multi-agency sharing rules.</td><td data-l="Enough alone?">No</td></tr>
+    <tr><td data-l="Edition"><b>Population Platform</b></td><td data-l="What it brings">The referral hub, the triage modules, referrals and appointments, advice and guidance, the INT shared caseload, the neighbourhood record, safeguarding.</td><td data-l="Enough alone?">This is where the engine lives</td></tr>
+  </tbody>
+</table>
+
+<p>A SPOA that takes referrals, triages them, allocates them to a multi-agency team and holds the
+sharing agreements needs all three. Anyone who tells you the &pound;1 edition does this on its own
+hasn&rsquo;t read the matrix.</p>
+
+<h2>Telling the referrer, and telling the person</h2>
+
+<p>Ask a GP what&rsquo;s wrong with the single point of access they refer into and you won&rsquo;t
+hear about triage criteria. You&rsquo;ll hear that they send a referral and never find out what
+happened to it. Ask a patient and you&rsquo;ll hear they were told they&rsquo;d be contacted and
+then weren&rsquo;t. Both of those are the same defect, and it&rsquo;s a records defect dressed up
+as a communications one.</p>
+
+<p>This part is well covered and it&rsquo;s all API-backed:</p>
+
+<table>
+  <thead><tr><th style="width:40%">What closes the loop</th><th style="width:38%">Where</th><th style="width:22%">Status</th></tr></thead>
+  <tbody>
+    <tr><td data-l="What">Advice and guidance back to the referrer &mdash; request, respond, escalate</td><td data-l="Where"><code>/ers/advice-guidance</code></td><td data-l="Status"><span class="st l">Live</span></td></tr>
+    <tr><td data-l="What">Contact preference per channel, enforced when something is sent</td><td data-l="Where"><code>/crm/patients/{id}/preferences</code></td><td data-l="Status"><span class="st l">Live</span></td></tr>
+    <tr><td data-l="What">Text and messaging with consent held against it and a delivery log</td><td data-l="Where"><code>/sms/templates</code>, <code>/sms/consent</code>, <code>/sms/messages</code></td><td data-l="Status"><span class="st l">Live</span></td></tr>
+    <tr><td data-l="What">Secure portal message to the person</td><td data-l="Where"><code>/patient-comms/send</code>, <code>/patient-comms/messages</code></td><td data-l="Status"><span class="st l">Live</span></td></tr>
+    <tr><td data-l="What">The person books, reschedules, cancels or requests against real slots</td><td data-l="Where"><code>/portal/appointments</code>, <code>/available-slots</code></td><td data-l="Status"><span class="st l">Live</span></td></tr>
+    <tr><td data-l="What">Communication needs and reasonable adjustments, held on the record</td><td data-l="Where"><code>/portal/comm-needs</code></td><td data-l="Status"><span class="st l">Live</span></td></tr>
+  </tbody>
+</table>
+
+<p>Two of those are worth dwelling on. Preference is enforced on send, so a channel somebody asked
+you not to use isn&rsquo;t available to the person composing the message &mdash; it isn&rsquo;t a
+note somebody is supposed to read first. And communication needs sit on the record, which is what
+the Accessible Information Standard asks for and what most front doors keep in a free-text field
+nobody queries.</p>
+
+<p>The gap here is the referrer&rsquo;s view of their own referral. Advice and guidance gives them
+a conversation; we haven&rsquo;t published a referrer-facing status page showing where every
+referral they&rsquo;ve sent has got to. For a SPOA, that page is usually what buys you goodwill
+with primary care in the first month.</p>
+
+<h2>What it isn&rsquo;t, and what we haven&rsquo;t got</h2>
+
+<div class="box warn">
+  <h3>Say these out loud before anyone writes a business case</h3>
+  <ul>
+    <li><b>No live e-Referral Service connection.</b> e-RS is one of our national adapters, built as a credential-driven connector with demo-mode queueing until an endpoint is added. In England, an RMS that can&rsquo;t receive e-RS referrals isn&rsquo;t an RMS yet. This is the single biggest gap on the page.</li>
+    <li><b>No published status for the triage modules.</b> Smart Triage, Triage Queue and Total Triage are in the edition matrix with no live-or-demonstrated claim against them. Clinical triage is the heart of a SPOA, so you&rsquo;d want that evidenced before anything else.</li>
+    <li><b>No published status for the telephony hub or NHS 111 integration.</b> Most SPOAs are phone-led. We list the modules and we haven&rsquo;t published what they do today.</li>
+    <li><b>BaRS is listed, not evidenced.</b> It appears in all three editions as a module. We haven&rsquo;t published a conformance claim, and conformance to the Booking and Referral Standard is tested, not asserted.</li>
+    <li><b>It isn&rsquo;t a computer-aided dispatch system.</b> No call triage of the 999 kind, no resource allocation modelling. It takes an incident from a control room that already does that.</li>
+    <li><b>No safety case for your deployment</b>, and no ISO 27001, Cyber Essentials, toolkit return or published penetration test. A SPOA handling safeguarding referrals makes every one of those a condition, not a nice-to-have.</li>
+  </ul>
+</div>
+
+<h2>What we&rsquo;d need from you</h2>
+
+<p>Four questions decide whether this is a short piece of configuration or a real build. Which
+services sit behind the door, and do any of them take referrals through e-RS today. Whether
+referrals arrive mostly by phone, because that changes which gap matters most. Which organisations
+need to see each other&rsquo;s records, and whether the sharing agreements already exist. And who
+the accountable clinician is for triage decisions the system helps make.</p>
+
+<p>Answer those and we can tell you which of the gaps above are on the critical path and which
+ones never come up.</p>
+
+<footer>
+  <p>Status marks on this page are taken from commvita&rsquo;s own published module and capability
+    tables on the date below. Live means API-backed logic wired end to end; demonstrated means a
+    representative surface over seeded data. Where no status is published, this page says so
+    instead of guessing.</p>
+  <p>commvita isn&rsquo;t a medical device. It shows recorded information and supports decisions;
+    clinical decisions stay with the clinician. Every AI surface is non-SaMD &mdash; it offers
+    context and suggestions, and a human makes the call.</p>
+  <p>&copy; 2026 Commvita Digital Health Solutions Ltd. All rights reserved. &middot; December 2026</p>
+</footer>
+</div>
+</html>
