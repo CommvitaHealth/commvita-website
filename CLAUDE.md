@@ -83,6 +83,15 @@ A grade above about 8 means go back and read it out loud.
   **Demonstrated** means a representative surface over seeded data. Every page
   says which, and the difference is checked against the running system, not
   assumed.
+- **Check the marks before committing, in both directions.** The platform repo
+  carries a tool that compares every Live/Demonstrated mark on this site with
+  the platform as measured; in a session with both repos attached, run it and
+  it fails on an over-promise. A capability that has been built belongs in the
+  explainers too — the tool lists stale Demonstrated marks as candidates, and
+  each one needs verifying before it is upgraded. In December 2026 a sweep
+  found four Live marks on pages that fetch nothing (billing ×3, org-change)
+  and one built capability still marked Demonstrated (patient transport);
+  don't let that drift build up again.
 - Screenshots come from the running platform, captured through its own code
   paths, with the build stamp in the caption. Never a mock-up dressed as a
   screen.
