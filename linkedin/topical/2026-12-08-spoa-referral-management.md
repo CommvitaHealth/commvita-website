@@ -5,10 +5,10 @@ edition: Population
 module: Single point of access / referral management
 routes: /online-consult · /referral-hub · /advice-guidance
 status: Screenshot is a genuine platform capture of the online consultation triage queue (/online-consult, Live), build B-592, seeded submissions. Every claim in the post is drawn from the site's own status tables.
-needs: Attach shots/spoa-triage-queue.png and put the explainer link in the post.
+needs: Attach shots/spoa-triage-queue.png and put the explainer link in the post. NOTE: this now points at main’s own single-point-of-access explainer, which does not carry the Population Platform edition split or the e-RS endpoint gap that this post states. Both claims come from our own research and stand, but check the linked page says what the post implies before posting.
 shot: ../shots/spoa-triage-queue.png
 pdf: ../explainers/spoa-and-referral-management.pdf
-link: https://commvita.com/explainers/commvita-explainer-spoa-referral-management.html  # verify www vs apex before posting
+link: https://commvita.com/explainers/commvita-explainer-single-point-of-access.html  # verify www vs apex before posting
 card: ../cards/2026-12-08-spoa-referral-management.png
 card_kicker: Single point of access
 card_headline: One front door, and the queue behind it
@@ -27,7 +27,7 @@ Two things I&rsquo;d want anyone to know before they got excited. The referral e
 
 So I wrote the whole thing down, including the list of what we haven&rsquo;t got.
 
-https://commvita.com/explainers/commvita-explainer-spoa-referral-management.html
+https://commvita.com/explainers/commvita-explainer-single-point-of-access.html
 
 Screenshot is from the running system on seeded submissions, build B-592.
 
