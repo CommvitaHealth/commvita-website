@@ -170,13 +170,13 @@ td b{color:var(--ink)} td .chip{font-size:11px}
   <div class="callout navy"><b>Board-level conclusion.</b> Turning off FDP would <b>not</b> turn off NHS care. It would turn off a <b>variable-use operational intelligence layer</b> sitting above existing clinical, administrative and pathway systems. The risk isn&rsquo;t loss of the clinical record &mdash; it&rsquo;s loss of <b>visibility, workflow coordination and productivity</b> in the <b>minority</b> of organisations and services that have embedded FDP tools. The mitigation is therefore a targeted continuity programme, not a race to build &ldquo;FDP&nbsp;2.0&rdquo;.</div>
 
   <h2><span class="num">1</span>System of record vs optimisation layer</h2>
-  <p class="lead">The key distinction: Cancer360 is <strong>not</strong> the cancer system of record. NHS England describes it as a tool that brings data from cancer registers, diagnostic booking/results, inpatient/outpatient booking and treatment-management systems into one cohesive workflow &amp; performance view. Somerset Cancer Register describes itself as the single electronic cancer patient record and lead cancer system for England. So switching off FDP loses the <strong>cross-system operational view</strong> and keeps the clinical record.</p>
+  <p class="lead">The key distinction: Cancer360 is <strong>not</strong> the cancer system of record. NHS England describes it as a tool that brings data from cancer registers, diagnostic booking/results, inpatient/outpatient booking and treatment-management systems into one cohesive workflow &amp; performance view. The cancer register a trust already runs holds the cancer patient record. So switching off FDP loses the <strong>cross-system operational view</strong> and keeps the clinical record.</p>
   <div class="tablewrap"><table>
     <thead><tr><th>Layer</th><th>Example</th><th>Role</th><th>If FDP off</th></tr></thead>
     <tbody>
-      <tr><td><b>Clinical / pathway record</b></td><td>Somerset Cancer Register &middot; EPR &middot; PAS &middot; theatre &amp; community systems</td><td>Holds the record, pathway data and audit / submission capability</td><td><span class="pill green dot">Survives</span></td></tr>
+      <tr><td><b>Clinical / pathway record</b></td><td>Cancer register &middot; EPR &middot; PAS &middot; theatre &amp; community systems</td><td>Holds the record, pathway data and audit / submission capability</td><td><span class="pill green dot">Survives</span></td></tr>
       <tr><td><b>Operational aggregation layer</b></td><td>Cancer360 &middot; Shared PTL &middot; Inpatient / Outpatient CCS (FDP)</td><td>Pulls data from multiple systems into a joined-up workflow &amp; performance view</td><td><span class="pill red dot">Lost / degraded</span></td></tr>
-      <tr><td><b>Analytics / improvement layer</b></td><td>Local BI &middot; Power BI &middot; Fabric &middot; open data platform</td><td>Dashboards, trend analysis, bottleneck detection, management reporting</td><td><span class="pill green dot">Survives</span></td></tr>
+      <tr><td><b>Analytics / improvement layer</b></td><td>Local BI tools &middot; open data platform</td><td>Dashboards, trend analysis, bottleneck detection, management reporting</td><td><span class="pill green dot">Survives</span></td></tr>
       <tr><td><b>National assurance layer</b></td><td>Cancer waiting times &middot; elective recovery metrics &middot; NHSE returns</td><td>National monitoring and policy-level oversight</td><td><span class="pill green dot">Survives</span></td></tr>
     </tbody>
   </table></div>
@@ -214,7 +214,7 @@ td b{color:var(--ink)} td .chip{font-size:11px}
       <div class="tablewrap" style="margin-top:0;box-shadow:none"><table>
         <thead><tr><th>FDP app</th><th>System of record (survives)</th><th>commvita continuity module</th><th>Impact</th></tr></thead>
         <tbody>
-          <tr><td><b>Cancer 360</b></td><td class="mono">Somerset Cancer Register</td><td><span class="chip">/cancer-pathways</span></td><td><span class="pill red dot">high</span></td></tr>
+          <tr><td><b>Cancer 360</b></td><td class="mono">Local cancer register</td><td><span class="chip">/cancer-pathways</span></td><td><span class="pill red dot">high</span></td></tr>
           <tr><td><b>Shared PTL</b></td><td class="mono">PAS / EPR waiting list</td><td><span class="chip">/rtt-ptl</span></td><td><span class="pill red dot">high</span></td></tr>
           <tr><td><b>Inpatient CCS</b></td><td class="mono">EPR / ADT / bed mgmt</td><td><span class="chip">/flow</span></td><td><span class="pill amber dot">moderate</span></td></tr>
           <tr><td><b>OPTICA</b></td><td class="mono">EPR / ADT + discharge</td><td><span class="chip">/discharge-hub</span></td><td><span class="pill amber dot">moderate</span></td></tr>
@@ -232,7 +232,7 @@ td b{color:var(--ink)} td .chip{font-size:11px}
     <colgroup><col style="width:19%"><col style="width:27%"><col style="width:32%"><col style="width:22%"></colgroup>
     <thead><tr><th>FDP app</th><th>System of record (survives)</th><th>commvita continuity module</th><th>Status</th></tr></thead>
     <tbody>
-      <tr><td><b>Cancer 360</b><br><span style="color:var(--muted)">cancer pathway operational view</span></td><td>Somerset Cancer Register / local cancer system (the cancer record &amp; audit)</td><td>Cancer Pathways &mdash; 2WW / FDS / 62-day tracking, MDT, pathway-delay &amp; action lists <span class="chip">/cancer-pathways</span></td><td>&#9737; Demonstrated</td></tr>
+      <tr><td><b>Cancer 360</b><br><span style="color:var(--muted)">cancer pathway operational view</span></td><td>The local cancer register (the cancer record &amp; audit)</td><td>Cancer Pathways &mdash; 2WW / FDS / 62-day tracking, MDT, pathway-delay &amp; action lists <span class="chip">/cancer-pathways</span></td><td>&#9737; Demonstrated</td></tr>
       <tr><td><b>Shared PTL</b><br><span style="color:var(--muted)">shared tracking list across an ICS</span></td><td>PAS / EPR waiting-list modules</td><td>RTT PTL Dashboard &mdash; patient-level PTL, breach prevention, IS capacity, GIRFT, equity ranking <span class="chip">/rtt-ptl</span></td><td>&#9737; Demonstrated</td></tr>
       <tr><td><b>RTT Validation</b><br><span style="color:var(--muted)">clock &amp; data validation</span></td><td>PAS / EPR waiting list</td><td>RTT PTL &mdash; clock status, long-waiter cohorts, validation status, booking risk <span class="chip">/rtt-ptl</span></td><td>&#9737; Demonstrated</td></tr>
       <tr><td><b>Patient Led Validation</b><br><span style="color:var(--muted)">validation via patient contact</span></td><td>PAS waiting list + contact record</td><td>PIFU &amp; Waiting Well &mdash; patient-initiated validation, keep-in-touch, contact outcomes <span class="chip">/pifu</span> &middot; <span class="chip">/waiting-well</span></td><td>&#9679; Live (/pifu)</td></tr>
@@ -242,7 +242,7 @@ td b{color:var(--ink)} td .chip{font-size:11px}
       <tr><td><b>Crisis Response</b><br><span style="color:var(--muted)">community urgent / crisis response</span></td><td>Community &amp; urgent-response systems</td><td>Virtual Ward + Community Nursing &mdash; referral routing, response-time tracking, caseload visibility <span class="chip">/virtual-ward</span> &middot; <span class="chip">/community-nursing</span></td><td>&#9679; Live (Virtual Ward)</td></tr>
     </tbody>
   </table></div>
-  <div class="callout"><b>Cancer360 vs Somerset, said plainly.</b> Somerset Cancer Register can provide continuity for the cancer record and core pathway management; it does <b>not</b> fully replace Cancer360&rsquo;s cross-system operational workflow layer. But if FDP were switched off, <b>Somerset plus commvita&rsquo;s local BI / workflow tooling</b> is the obvious continuity foundation for many trusts &mdash; preserving the record and rebuilding the pathway-delay views, action lists, bottleneck reports and escalation lists that clinicians use.</div>
+  <div class="callout"><b>Cancer360 vs the cancer register, said plainly.</b> The local cancer register can provide continuity for the cancer record and core pathway management; it does <b>not</b> fully replace Cancer360&rsquo;s cross-system operational workflow layer. But if FDP were switched off, <b>The cancer register plus commvita&rsquo;s local BI / workflow tooling</b> is the obvious continuity foundation for many trusts &mdash; preserving the record and rebuilding the pathway-delay views, action lists, bottleneck reports and escalation lists that clinicians use.</div>
 
   <h2><span class="num">4</span>Three-track mitigation model</h2>
   <p class="lead">Design the March-2027 contingency as three parallel tracks &mdash; make sure no pathway is unmanaged, rebuild only what is used, and move to open architecture without swapping one lock-in for another.</p>
@@ -287,11 +287,11 @@ td b{color:var(--ink)} td .chip{font-size:11px}
     </tbody>
   </table></div>
 
-  <div class="callout"><b>The opportunity statement.</b> The NHS doesn&rsquo;t need another proprietary national command platform. It needs an <b>open, modular operational intelligence layer designed around people, pathways and flow</b> &mdash; without isolated systems, vendor lock-in, or adoption measured by press-release statistics. That&rsquo;s a stronger &ldquo;new design&rdquo; than &ldquo;Somerset replaces Cancer360&rdquo; or &ldquo;Power BI replaces FDP&rdquo;. Fair note: the FDP is a national platform with national data-sharing gateways and contracts; commvita delivers the product capabilities and the open, source-preserving continuity layer on top &mdash; not the national legal/data-sharing infrastructure itself. Non-SaMD operational &amp; positioning surface.</div>
+  <div class="callout"><b>The opportunity statement.</b> The NHS doesn&rsquo;t need another proprietary national command platform. It needs an <b>open, modular operational intelligence layer designed around people, pathways and flow</b> &mdash; without isolated systems, vendor lock-in, or adoption measured by press-release statistics. That&rsquo;s a stronger &ldquo;new design&rdquo; than &ldquo;the cancer register replaces Cancer360&rdquo; or &ldquo;a dashboard tool replaces FDP&rdquo;. Fair note: the FDP is a national platform with national data-sharing gateways and contracts; commvita delivers the product capabilities and the open, source-preserving continuity layer on top &mdash; not the national legal/data-sharing infrastructure itself. Non-SaMD operational &amp; positioning surface.</div>
 
   <div class="foot">
     <span>&copy; 2026 Commvita Digital Health Solutions Ltd. All rights reserved.</span>
-    <span>NHS England Federated Data Platform (monitored product set)</span><span>BMJ (2026) &mdash; reported FDP usage figures</span><span>Somerset Cancer Register &middot; NHS England Cancer360</span><span>NHS OPEL Framework 2024&ndash;2026 &middot; NHSE Best Practice Discharge Framework 2023</span>
+    <span>NHS England Federated Data Platform (monitored product set)</span><span>BMJ (2026) &mdash; reported FDP usage figures</span><span>NHS England Cancer360</span><span>NHS OPEL Framework 2024&ndash;2026 &middot; NHSE Best Practice Discharge Framework 2023</span>
     <span>openEHR &middot; FHIR R4 &middot; OMOP CDM / OHDSI</span><span>Flow Edition &mdash; &pound;1 per instance (optional support)</span><span>Non-SaMD</span>
   </div>
 

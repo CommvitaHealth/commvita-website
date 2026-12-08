@@ -3,6 +3,7 @@
 /explainers/library/*  /explainers/:splat  301
 
 # Retired documents -> their replacements
+/explainers/commvita-maternity-standards.html  /explainers/commvita-explainer-maternity.html  301
 /explainers/CommVita-FDP-vs-Flow-Edition-2026.html  /explainers/commvita-explainer-fdp-flow-edition.html  301
 /explainers/CommVita-FDP-vs-Flow-Edition-2026       /explainers/commvita-explainer-fdp-flow-edition       301
 
