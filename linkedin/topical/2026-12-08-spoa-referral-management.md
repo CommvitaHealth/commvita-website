@@ -5,10 +5,10 @@ edition: Population
 module: Single point of access / referral management
 routes: /online-consult · /referral-hub · /advice-guidance
 status: Screenshot is a genuine platform capture of the online consultation triage queue (/online-consult, Live), build B-592, seeded submissions. Every claim in the post is drawn from the site's own status tables.
-needs: Attach shots/spoa-triage-queue.png. The six-page PDF needs a home before the link works — see the note in the reply.
+needs: Attach shots/spoa-triage-queue.png and put the explainer link in the post.
 shot: ../shots/spoa-triage-queue.png
 pdf: ../explainers/spoa-and-referral-management.pdf
-link: TBC — PDF is not published yet
+link: https://commvita.com/explainers/commvita-explainer-spoa-referral-management.html  # verify www vs apex before posting
 card: ../cards/2026-12-08-spoa-referral-management.png
 card_kicker: Single point of access
 card_headline: One front door, and the queue behind it
@@ -26,6 +26,8 @@ Behind it, the referral hub counts the queue and scores who&rsquo;s closest to b
 Two things I&rsquo;d want anyone to know before they got excited. The referral engine sits in the Population Platform, so a working single point of access isn&rsquo;t a &pound;1 Flow deployment. And our e-Referral Service connector has no endpoint attached yet, which in England is the gap that matters most.
 
 So I wrote the whole thing down, including the list of what we haven&rsquo;t got.
+
+https://commvita.com/explainers/commvita-explainer-spoa-referral-management.html
 
 Screenshot is from the running system on seeded submissions, build B-592.
 
