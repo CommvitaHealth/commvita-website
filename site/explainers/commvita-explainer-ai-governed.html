@@ -238,7 +238,7 @@ td b{color:var(--ink)} td .chip{font-size:11px}
     <div class="role" style="border-top-color:var(--teal)">
       <h3>One governed config</h3>
       <div class="who">AI Integration Hub</div>
-      <p>The single, canonical AI configuration &mdash; <strong>a choice of AI providers</strong>, one active at a time. <strong>API keys are server-side environment only</strong> (never in the browser). The <strong>Ask commvita</strong> assistant and every AI feature call the same governed proxy.</p>
+      <p>The single, canonical AI configuration &mdash; <strong>Claude / Microsoft Copilot / OpenAI</strong>, one active provider. <strong>API keys are server-side environment only</strong> (never in the browser). The <strong>Ask commvita</strong> assistant and every AI feature call the same governed proxy.</p>
       <div class="where"><b>Where in commvita</b>
         <span class="chip">/ai-integration-hub</span> &middot; API <span class="chip">/ai/config</span> &middot; <span class="chip">/ai/assistant/chat</span>.</div>
     </div>
@@ -269,9 +269,9 @@ td b{color:var(--ink)} td .chip{font-size:11px}
       <div class="tablewrap" style="margin-top:0;box-shadow:none"><table>
         <thead><tr><th>Provider</th><th>Model / endpoint</th><th>Key</th><th>Active</th></tr></thead>
         <tbody>
-          <tr><td><b>Provider A</b></td><td class="mono">the provider&rsquo;s model</td><td><span class="pill green dot">present</span></td><td><span class="pill navy dot">&#9679; active</span></td></tr>
-          <tr><td><b>Provider B</b></td><td class="mono">the provider&rsquo;s model &middot; UK region</td><td><span class="pill green dot">present</span></td><td>&mdash;</td></tr>
-          <tr><td><b>Provider C</b></td><td class="mono">the provider&rsquo;s model</td><td><span class="pill amber dot">not set</span></td><td>&mdash;</td></tr>
+          <tr><td><b>Claude (Anthropic)</b></td><td class="mono">claude-sonnet-4-6</td><td><span class="pill green dot">present</span></td><td><span class="pill navy dot">&#9679; active</span></td></tr>
+          <tr><td><b>Microsoft Copilot</b> (Azure OpenAI)</td><td class="mono">gpt-4o &middot; uksouth</td><td><span class="pill green dot">present</span></td><td>&mdash;</td></tr>
+          <tr><td><b>OpenAI</b></td><td class="mono">gpt-4o</td><td><span class="pill amber dot">not set</span></td><td>&mdash;</td></tr>
         </tbody>
       </table></div>
       <div class="cap" style="padding:0;margin-top:6px">Governance: ATRS model card &middot; DCB0129 hazard log &middot; prompt-hash audit (no prompt text) &middot; GDPR Art.22 override log.</div>
