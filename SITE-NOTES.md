@@ -100,7 +100,7 @@ only in this file.
 | # | Specification said | Measured | What the site says |
 |---|---|---|---|
 | 1 | "Built on OpenEHR", "OpenEHR-native" | **0** archetype definitions ship, no AQL, default repository target is a mock | "openEHR-aligned", with a ceiling panel explaining precisely what is and is not there |
-| 2 | "lower total cost of ownership by up to 80%" | No such measurement exists anywhere in the repository | Removed. Replaced with checkable claims: £1 per instance, self-hostable, open export |
+| 2 | "lower total cost of ownership by up to 80%" | No such measurement exists anywhere in the repository | Removed. Replaced with checkable claims: self-hostable, open export (the £1 per instance line was later removed when all prices came off the site, 16 Dec 2026) |
 | 3 | Rename an edition to "Commvita Flow" | A module called commvita Flow **already exists** at `/flow` | The name is used as asked, and the collision is flagged on the editions page |
 | 4 | Name Jersey and Guernsey | A binding standing order forbids naming Jersey in branded material | "Crown Dependencies" throughout |
 | 5 | "~60 explainers" | 66, counted from disk at generation time | 66 |

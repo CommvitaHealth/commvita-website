@@ -59,7 +59,9 @@ A grade above about 8 means go back and read it out loud.
   build commands, test names, internal defect notes, PRD or ADR references.
   Routes (`/mental-health`) and API paths (`/mh/cpa`) are fine and useful.
 - Customer or prospect names.
-- Prices beyond the published £1 per Flow Edition instance.
+- Any price or pricing model. Standing order from Martin, 16 December 2026:
+  no licence price, per-instance or per-staff rate, or "per seat" claim goes on a
+  public page. Pricing is agreed directly with each organisation.
 - Commitments on escrow, service levels, support or funding that haven't been
   made.
 - **How commvita is built.** Standing order from Martin, 20 September 2026:
